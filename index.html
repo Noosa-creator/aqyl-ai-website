@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anas Tolebay — AI Automation &amp; Backend Engineer</title>
-<meta name="description" content="AI automation engineer: WhatsApp/LLM chatbots, n8n workflows, and data pipelines. Live, working demos on this page — not screenshots.">
+<title>Чат-бот для бизнеса в Алматы — Telegram-боты с ИИ | AqylAI</title>
+<meta name="description" content="Чат-боты с ИИ для салонов, клиник и учебных центров: отвечают клиентам 24/7, называют цены и собирают заявки. Бесплатное демо, запуск за 3 дня, от 60 000 ₸.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Anas Tolebay — AI Automation & Backend Engineer">
-<meta property="og:description" content="WhatsApp/LLM chatbots, n8n workflows, and data pipelines. Try the live demos — a chatbot builder, a natural-language SQL engine, and a real automation flow.">
+<meta property="og:title" content="Чат-бот для бизнеса в Алматы — Telegram-боты с ИИ | AqylAI">
+<meta property="og:description" content="Чат-боты с ИИ для салонов, клиник и учебных центров: отвечают клиентам 24/7, называют цены и собирают заявки. Бесплатное демо, запуск за 3 дня, от 60 000 ₸.">
 <meta property="og:url" content="https://www.aqyl-ai.kz">
 <meta property="og:image" content="https://www.aqyl-ai.kz/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Anas Tolebay — AI Automation & Backend Engineer">
-<meta name="twitter:description" content="WhatsApp/LLM chatbots, n8n workflows, and data pipelines. Live, working demos — not screenshots.">
+<meta name="twitter:title" content="Чат-бот для бизнеса в Алматы — Telegram-боты с ИИ | AqylAI">
+<meta name="twitter:description" content="Чат-боты с ИИ для салонов, клиник и учебных центров: отвечают клиентам 24/7, называют цены и собирают заявки. Бесплатное демо, запуск за 3 дня, от 60 000 ₸.">
 <meta name="twitter:image" content="https://www.aqyl-ai.kz/og.png">
 <link rel="canonical" href="https://www.aqyl-ai.kz">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%2312161C'/%3E%3Cpath d='M47.23 8.82 A32 32 0 1 0 65.2 59.73 A27 27 0 0 1 47.23 8.82 Z' fill='%23E0A85C'/%3E%3C/svg%3E">
@@ -883,6 +883,11 @@ document.querySelectorAll('.lg-btn').forEach(b=>{
 
 function applyLang(){
   document.documentElement.lang = lang === 'kz' ? 'kk' : (lang || 'en');
+  if(!document.documentElement.classList.contains('gate-open')){
+    const en = lang === 'en';
+    document.title = en ? 'Anas Tolebay — AI Automation & Backend Engineer' : 'Чат-бот для бизнеса в Алматы — Telegram-боты с ИИ | AqylAI';
+    document.querySelector('meta[name="description"]').content = en ? 'AI automation engineer: LLM chatbots, n8n workflows, and data pipelines. Live, working demos on this page — not screenshots.' : 'Чат-боты с ИИ для салонов, клиник и учебных центров: отвечают клиентам 24/7, называют цены и собирают заявки. Бесплатное демо, запуск за 3 дня, от 60 000 ₸.';
+  }
   document.querySelectorAll('[data-i]').forEach(el=>{
     const v = t(el.dataset.i); if(v) el.textContent = v;
   });
