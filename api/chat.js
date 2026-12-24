@@ -266,6 +266,11 @@ function almatyNow(lang) {
   }).format(new Date());
 }
 
+// Invented personas often come with a "leave your contact and..." line, which is
+// wrong after the client already gave it. Trust only a business's own phrase.
+const confirmLine = (p, dflt) =>
+  p.real && p.booking && !/остав|укаж|напиш|leave|provide|send us/i.test(p.booking) ? p.booking : dflt;
+
 function systemPrompt(p, lang) {
   const list = p.services.map(x => `- ${x.name}${x.price ? ': ' + x.price : ''}`).join('\n');
 
@@ -275,7 +280,7 @@ Address: ${p.address || 'Almaty'}
 Hours: ${p.hours || 'Mon-Sat'}
 Services and prices:
 ${list}
-Confirmation line after a completed booking request: ${p.booking || 'Request received, we will call you back within 30 minutes.'}
+Confirmation line after a completed booking request: ${confirmLine(p, 'Request received, we will call you back within 30 minutes.')}
 Now in Almaty: ${almatyNow(lang)}
 
 BOOKING (when the client wants to book, order or come in):
@@ -301,7 +306,7 @@ RULES:
 Услуги и цены:
 ${list}
 
-Фраза после полностью оформленной заявки: ${p.booking || 'Заявка принята, перезвоним в течение 30 минут.'}
+Фраза после полностью оформленной заявки: ${confirmLine(p, 'Заявка принята, перезвоним в течение 30 минут.')}
 Сейчас в Алматы: ${almatyNow(lang)}
 
 ЗАПИСЬ (когда клиент хочет записаться, заказать или прийти):
