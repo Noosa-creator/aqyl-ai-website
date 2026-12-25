@@ -833,11 +833,46 @@ const t = k => (T[lang][k] ?? T.ru[k] ?? T.en[k] ?? '');
 
 const WA = '77074043006';
 const waLink = txt => `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
-const WATXT = {
- en:{contact:"Hi! I'd like to talk about AI automation / a chatbot / workflow project."},
- ru:{contact:'Здравствуйте! Хочу обсудить AI-автоматизацию, чат-бота или процесс на n8n.'}
+const TG = 'AnasTolebay';
+const tgLink = txt => `https://t.me/${TG}?text=${encodeURIComponent(txt)}`;
+
+/* ============ lead source ============
+   /hh and /ig are rewritten to this page (vercel.json). Other visits use the referrer.
+   The source goes into the pre-typed Telegram/WhatsApp message and into Clarity. */
+const SOURCES = {
+  hh:{ru:'из hh',en:'from hh'},
+  ig:{ru:'из Instagram',en:'from Instagram'},
+  yandex:{ru:'из Яндекса',en:'from Yandex'},
+  google:{ru:'из Google',en:'from Google'}
 };
-const wt = k => (WATXT[lang] || WATXT.ru)[k];
+function detectSource(){
+  const p = location.pathname.replace(/\/+$/,'').slice(1).toLowerCase();
+  if(p === 'hh' || p === 'ig') return p;
+  let h = '';
+  try { h = new URL(document.referrer).hostname; } catch(e){}
+  if(/(^|\.)hh\.(ru|kz)$/.test(h)) return 'hh';
+  if(/(^|\.)instagram\.com$/.test(h)) return 'ig';
+  if(/(^|\.)(yandex\.[a-z.]+|ya\.ru)$/.test(h)) return 'yandex';
+  if(/(^|\.)google\.[a-z.]+$/.test(h)) return 'google';
+  return '';
+}
+const SRC = (()=>{
+  const found = detectSource();
+  try {
+    if(found) sessionStorage.setItem('src', found);
+    const saved = sessionStorage.getItem('src') || '';
+    return SOURCES[saved] ? saved : '';
+  } catch(e){ return found; }
+})();
+try { window.clarity('set', 'source', SRC || 'direct'); } catch(e){}
+
+const contactText = () => {
+  const en = lang === 'en';
+  const from = SRC ? ` (${SOURCES[SRC][en ? 'en' : 'ru']})` : '';
+  return en
+    ? `Hi! I'm writing from aqyl-ai.kz${from}. I'd like to discuss a chatbot or automation.`
+    : `Здравствуйте! Пишу с сайта aqyl-ai.kz${from}. Хочу обсудить чат-бота или автоматизацию.`;
+};
 
 /* ============ language gate ============ */
 const LANG_KEY = 'lang';
@@ -896,9 +931,10 @@ function applyLang(){
   });
   document.querySelectorAll('.lang').forEach(x=>x.classList.toggle('on', x.dataset.lang === lang));
   const cWa = document.getElementById('contactWa');
-  if(cWa) cWa.href = waLink(wt('contact'));
+  if(cWa) cWa.href = waLink(contactText());
   const hWa = document.getElementById('heroWa');
-  if(hWa) hWa.href = waLink(wt('contact'));
+  if(hWa) hWa.href = waLink(contactText());
+  document.querySelectorAll(`a[href^="https://t.me/${TG}"]`).forEach(a=>{ a.href = tgLink(contactText()); });
   buildChips(); buildCaps(); buildSqlChips(); buildFlowChips();
 }
 
